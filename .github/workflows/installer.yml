@@ -1,0 +1,76 @@
+# Builds YTdwn-Setup.exe from a release's tag and attaches it to that release.
+# Runs only when started by hand: Actions > Build installer > Run workflow.
+name: Build installer
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release to attach the installer to
+        required: true
+        default: v1.0.0
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: powershell
+    env:
+      TAG: ${{ inputs.tag }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: refs/tags/${{ inputs.tag }}
+
+      - name: Install Inno Setup
+        run: |
+          $setup = "$env:RUNNER_TEMP\innosetup.exe"
+          curl.exe -sSL --fail -o $setup https://github.com/jrsoftware/issrc/releases/download/is-7_1_1/innosetup-7.1.1-x64.exe
+          if ($LASTEXITCODE -ne 0) { throw 'Could not download Inno Setup' }
+          if ((Get-FileHash $setup).Hash -ne '8a5a6711c3766a6e5fb74f280ba0e3551e719ce94538d901fdbd1f8f9920b3f0') { throw 'Inno Setup checksum mismatch' }
+          $p = Start-Process $setup -ArgumentList '/VERYSILENT', '/CURRENTUSER', '/SUPPRESSMSGBOXES', '/NORESTART' -PassThru -Wait
+          if ($p.ExitCode -ne 0) { throw "Inno Setup install failed: $($p.ExitCode)" }
+
+      - name: Download yt-dlp, FFmpeg and Deno
+        run: .\get-tools.ps1
+
+      - name: Build the app and installer
+        run: .\build.ps1 -Installer
+
+      - name: Check that the installer works
+        run: |
+          $dir = "$env:RUNNER_TEMP\YTdwn test"
+          $p = Start-Process .\dist\YTdwn-Setup.exe -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', "/DIR=`"$dir`"" -PassThru -Wait
+          if ($p.ExitCode -ne 0) { throw "Setup failed: $($p.ExitCode)" }
+          $app = Start-Process "$dir\YTdwn.exe" -PassThru
+          Start-Sleep 8
+          $app.Refresh()
+          if ($app.HasExited) { throw 'YTdwn closed right after starting' }
+          if ($app.MainWindowTitle -ne 'YTdwn') { throw "Unexpected window: '$($app.MainWindowTitle)'" }
+          Stop-Process -Id $app.Id
+          & "$dir\tools\yt-dlp.exe" --version
+          if ($LASTEXITCODE -ne 0) { throw 'yt-dlp does not run' }
+          & "$dir\tools\deno.exe" --version
+          if ($LASTEXITCODE -ne 0) { throw 'Deno does not run' }
+          & "$dir\tools\ffmpeg.exe" -hide_banner -loglevel error -f lavfi -i sine=duration=1 -b:a 192k "$env:RUNNER_TEMP\test.mp3"
+          if ($LASTEXITCODE -ne 0) { throw 'FFmpeg cannot make an MP3' }
+
+      - name: Attach it to the release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $hash = (Get-FileHash dist/YTdwn-Setup.exe).Hash.ToLower()
+          gh release upload $env:TAG dist/YTdwn-Setup.exe --clobber
+          if ($LASTEXITCODE -ne 0) { throw 'Upload failed' }
+          $notes = (gh release view $env:TAG --json body | ConvertFrom-Json).body
+          $notes = $notes -replace '(SHA-256 of `YTdwn-Setup\.exe`: `)[0-9a-f]{64}', "`${1}$hash"
+          Set-Content "$env:RUNNER_TEMP/notes.md" $notes
+          gh release edit $env:TAG --notes-file "$env:RUNNER_TEMP/notes.md"
+          if ($LASTEXITCODE -ne 0) { throw 'Could not update the release notes' }
+          "YTdwn-Setup.exe SHA-256: $hash" | Tee-Object -Append $env:GITHUB_STEP_SUMMARY
