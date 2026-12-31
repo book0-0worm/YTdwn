@@ -1,0 +1,257 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="YTdwn" Width="600" SizeToContent="Height" ResizeMode="CanMinimize"
+        WindowStartupLocation="CenterScreen" Background="{DynamicResource Paper}"
+        FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="14"
+        Foreground="{DynamicResource Ink}" UseLayoutRounding="True" SnapsToDevicePixels="True"
+        TextOptions.TextFormattingMode="Display">
+  <Window.Resources>
+    <SolidColorBrush x:Key="Paper" Color="#F4F6F4"/>
+    <SolidColorBrush x:Key="Surface" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="Ink" Color="#18211D"/>
+    <SolidColorBrush x:Key="Muted" Color="#5A6660"/>
+    <SolidColorBrush x:Key="Line" Color="#C9D1CC"/>
+    <SolidColorBrush x:Key="Accent" Color="#17694C"/>
+    <SolidColorBrush x:Key="AccentHover" Color="#11553D"/>
+    <SolidColorBrush x:Key="AccentSoft" Color="#E3F0EA"/>
+    <SolidColorBrush x:Key="Hover" Color="#EBEFEC"/>
+    <SolidColorBrush x:Key="Danger" Color="#A3271B"/>
+
+    <Style x:Key="Focus">
+      <Setter Property="Control.Template">
+        <Setter.Value>
+          <ControlTemplate>
+            <Rectangle Margin="-3" RadiusX="8" RadiusY="8" Stroke="{DynamicResource Ink}" StrokeThickness="2"/>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="Label" TargetType="TextBlock">
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Margin" Value="0,0,0,8"/>
+    </Style>
+
+    <Style x:Key="Plain" TargetType="Button">
+      <Setter Property="Background" Value="{DynamicResource Surface}"/>
+      <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource Line}"/>
+      <Setter Property="Padding" Value="16,0"/>
+      <Setter Property="Height" Value="40"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="B" CornerRadius="6" Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="B" Property="Background" Value="{DynamicResource Hover}"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Opacity" Value="0.45"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="Primary" TargetType="Button">
+      <Setter Property="Background" Value="{DynamicResource Accent}"/>
+      <Setter Property="Foreground" Value="White"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="FontSize" Value="15"/>
+      <Setter Property="Height" Value="46"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="B" CornerRadius="6" Background="{TemplateBinding Background}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="B" Property="Background" Value="{DynamicResource AccentHover}"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False">
+                <Setter TargetName="B" Property="Background" Value="#DDE3DF"/>
+                <Setter Property="Foreground" Value="{DynamicResource Muted}"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="Link" TargetType="Button">
+      <Setter Property="Foreground" Value="{DynamicResource Accent}"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <TextBlock x:Name="T" Text="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}" Padding="0,4"/>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="T" Property="TextDecorations" Value="Underline"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Foreground" Value="{DynamicResource Muted}"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="Tile" TargetType="RadioButton">
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+      <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Border x:Name="B" CornerRadius="6" Background="{DynamicResource Surface}"
+                    BorderBrush="{DynamicResource Line}" BorderThickness="1" Padding="13,9">
+              <ContentPresenter VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="B" Property="Background" Value="{DynamicResource Hover}"/>
+              </Trigger>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="B" Property="Background" Value="{DynamicResource AccentSoft}"/>
+                <Setter TargetName="B" Property="BorderBrush" Value="{DynamicResource Accent}"/>
+                <Setter TargetName="B" Property="BorderThickness" Value="2"/>
+                <Setter TargetName="B" Property="Padding" Value="12,8"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Opacity" Value="0.55"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </Window.Resources>
+
+  <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+  <StackPanel Margin="28,20,28,14">
+
+    <TextBlock Style="{StaticResource Label}" Text="YouTube link"/>
+    <Grid>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition/>
+        <ColumnDefinition Width="Auto"/>
+      </Grid.ColumnDefinitions>
+      <Border x:Name="UrlBorder" CornerRadius="6" Background="{DynamicResource Surface}"
+              BorderBrush="{DynamicResource Line}" BorderThickness="1" Height="40">
+        <Grid>
+          <TextBlock x:Name="UrlHint" Text="Paste a link here" Foreground="{DynamicResource Muted}"
+                     Margin="13,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
+          <TextBox x:Name="Url" BorderThickness="0" Background="Transparent" Padding="10,0"
+                   Foreground="{DynamicResource Ink}" VerticalContentAlignment="Center" MaxLength="2000"
+                   FocusVisualStyle="{x:Null}" AutomationProperties.Name="YouTube link"/>
+        </Grid>
+      </Border>
+      <Button x:Name="Paste" Grid.Column="1" Style="{StaticResource Plain}" Content="Paste" Margin="8,0,0,0"/>
+    </Grid>
+
+    <Grid Margin="0,16,0,0" Height="90">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="160"/>
+        <ColumnDefinition/>
+      </Grid.ColumnDefinitions>
+      <Border CornerRadius="6" Background="#DDE3DF">
+        <Grid>
+          <Path Data="M0,0 L0,22 L18,11 Z" Fill="#9AA6A0" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          <Border CornerRadius="6">
+            <Border.Background>
+              <ImageBrush x:Name="Thumb" Stretch="UniformToFill"/>
+            </Border.Background>
+          </Border>
+        </Grid>
+      </Border>
+      <StackPanel Grid.Column="1" Margin="16,0,0,0" VerticalAlignment="Center">
+        <TextBlock x:Name="VideoTitle" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap" MaxHeight="44"
+                   TextTrimming="CharacterEllipsis" Text="No video yet"/>
+        <TextBlock x:Name="VideoMeta" Foreground="{DynamicResource Muted}" Margin="0,4,0,0" TextWrapping="Wrap"
+                   MaxHeight="40" TextTrimming="CharacterEllipsis"
+                   Text="Its title and available qualities will show up here."/>
+      </StackPanel>
+    </Grid>
+
+    <TextBlock Style="{StaticResource Label}" Text="Format" Margin="0,18,0,8"/>
+    <UniformGrid Columns="2" Margin="-4,0">
+      <RadioButton x:Name="Mp4" GroupName="fmt" Style="{StaticResource Tile}" Margin="4,0" AutomationProperties.Name="MP4 video">
+        <StackPanel>
+          <TextBlock Text="MP4" FontWeight="SemiBold"/>
+          <TextBlock Text="Video with sound" FontSize="13" Foreground="{DynamicResource Muted}"/>
+        </StackPanel>
+      </RadioButton>
+      <RadioButton x:Name="Mp3" GroupName="fmt" Style="{StaticResource Tile}" Margin="4,0" AutomationProperties.Name="MP3 audio">
+        <StackPanel>
+          <TextBlock Text="MP3" FontWeight="SemiBold"/>
+          <TextBlock Text="Sound only" FontSize="13" Foreground="{DynamicResource Muted}"/>
+        </StackPanel>
+      </RadioButton>
+    </UniformGrid>
+
+    <TextBlock Style="{StaticResource Label}" Text="Quality" Margin="0,16,0,8"/>
+    <UniformGrid x:Name="Quality" Columns="4" Margin="-4,-4"/>
+    <TextBlock x:Name="QualityHint" Foreground="{DynamicResource Muted}" FontSize="13" TextWrapping="Wrap" Margin="0,10,0,0"/>
+
+    <TextBlock Style="{StaticResource Label}" Text="Save to" Margin="0,16,0,6"/>
+    <Grid>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition/>
+        <ColumnDefinition Width="Auto"/>
+      </Grid.ColumnDefinitions>
+      <TextBlock x:Name="Folder" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+      <Button x:Name="ChangeFolder" Grid.Column="1" Style="{StaticResource Plain}" Content="Change" Margin="12,0,0,0"/>
+    </Grid>
+
+    <Button x:Name="Download" Style="{StaticResource Primary}" Content="Download" Margin="0,18,0,0" IsDefault="True"/>
+
+    <StackPanel x:Name="ProgressPanel" Visibility="Collapsed" Margin="0,18,0,0">
+      <Grid Height="46">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition/>
+          <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+        <StackPanel VerticalAlignment="Center">
+          <DockPanel>
+            <TextBlock x:Name="Percent" DockPanel.Dock="Right" FontWeight="SemiBold"/>
+            <TextBlock x:Name="Stage" TextTrimming="CharacterEllipsis"/>
+          </DockPanel>
+          <ProgressBar x:Name="Bar" Height="6" Margin="0,8,0,0" Maximum="100" BorderThickness="0"
+                       Background="#DDE3DF" Foreground="{DynamicResource Accent}" AutomationProperties.Name="Download progress"/>
+        </StackPanel>
+        <Button x:Name="Cancel" Grid.Column="1" Style="{StaticResource Plain}" Content="Cancel" Margin="16,0,0,0"/>
+      </Grid>
+    </StackPanel>
+
+    <Border x:Name="MessagePanel" Visibility="Collapsed" CornerRadius="6" Background="{DynamicResource Surface}"
+            BorderBrush="{DynamicResource Line}" BorderThickness="1" Padding="14,11" Margin="0,14,0,0">
+      <StackPanel>
+        <TextBlock x:Name="Message" TextWrapping="Wrap" AutomationProperties.LiveSetting="Assertive"/>
+        <StackPanel x:Name="DoneActions" Orientation="Horizontal" Margin="0,4,0,0">
+          <Button x:Name="OpenFile" Style="{StaticResource Link}" Content="Play it" Margin="0,0,20,0"/>
+          <Button x:Name="ShowFile" Style="{StaticResource Link}" Content="Show in folder"/>
+        </StackPanel>
+      </StackPanel>
+    </Border>
+
+    <DockPanel Margin="0,16,0,0">
+      <Button x:Name="Update" DockPanel.Dock="Right" Style="{StaticResource Link}" Content="Update downloader" FontSize="13"/>
+      <TextBlock x:Name="Footer" FontSize="13" Foreground="{DynamicResource Muted}" VerticalAlignment="Center"
+                 TextTrimming="CharacterEllipsis" Text="If downloads stop working, update the downloader."/>
+    </DockPanel>
+  </StackPanel>
+  </ScrollViewer>
+</Window>

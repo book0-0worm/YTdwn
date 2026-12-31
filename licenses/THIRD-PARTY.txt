@@ -1,0 +1,8 @@
+YTdwn includes these programs, unmodified, in its "tools" folder:
+
+yt-dlp 2026.12.12     https://github.com/yt-dlp/yt-dlp
+                      Source: Unlicense. The bundled .exe contains GPLv3+ components.
+FFmpeg 9.1            https://ffmpeg.org  (build: https://github.com/GyanD/codexffmpeg)
+                      GPLv3, see ffmpeg-LICENSE.txt
+Deno 2.9.10           https://github.com/denoland/deno
+                      MIT License
