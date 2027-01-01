@@ -2,26 +2,15 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="YTdwn" Width="600" SizeToContent="Height" ResizeMode="CanMinimize"
         WindowStartupLocation="CenterScreen" Background="{DynamicResource Paper}"
-        FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="14"
+        FontFamily="Segoe UI Variable Text, Segoe UI, Malgun Gothic" FontSize="14"
         Foreground="{DynamicResource Ink}" UseLayoutRounding="True" SnapsToDevicePixels="True"
         TextOptions.TextFormattingMode="Display">
   <Window.Resources>
-    <SolidColorBrush x:Key="Paper" Color="#F4F6F4"/>
-    <SolidColorBrush x:Key="Surface" Color="#FFFFFF"/>
-    <SolidColorBrush x:Key="Ink" Color="#18211D"/>
-    <SolidColorBrush x:Key="Muted" Color="#5A6660"/>
-    <SolidColorBrush x:Key="Line" Color="#C9D1CC"/>
-    <SolidColorBrush x:Key="Accent" Color="#17694C"/>
-    <SolidColorBrush x:Key="AccentHover" Color="#11553D"/>
-    <SolidColorBrush x:Key="AccentSoft" Color="#E3F0EA"/>
-    <SolidColorBrush x:Key="Hover" Color="#EBEFEC"/>
-    <SolidColorBrush x:Key="Danger" Color="#A3271B"/>
-
     <Style x:Key="Focus">
       <Setter Property="Control.Template">
         <Setter.Value>
           <ControlTemplate>
-            <Rectangle Margin="-3" RadiusX="8" RadiusY="8" Stroke="{DynamicResource Ink}" StrokeThickness="2"/>
+            <Rectangle Margin="-3" RadiusX="8" RadiusY="8" Stroke="{DynamicResource Accent}" StrokeThickness="2"/>
           </ControlTemplate>
         </Setter.Value>
       </Setter>
@@ -43,13 +32,13 @@
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="Button">
-            <Border x:Name="B" CornerRadius="6" Background="{TemplateBinding Background}"
+            <Border x:Name="B" CornerRadius="7" Background="{TemplateBinding Background}"
                     BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" Padding="{TemplateBinding Padding}">
               <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Border>
             <ControlTemplate.Triggers>
               <Trigger Property="IsMouseOver" Value="True">
-                <Setter TargetName="B" Property="Background" Value="{DynamicResource Hover}"/>
+                <Setter TargetName="B" Property="BorderBrush" Value="{DynamicResource Muted}"/>
               </Trigger>
               <Trigger Property="IsEnabled" Value="False">
                 <Setter Property="Opacity" Value="0.45"/>
@@ -62,7 +51,7 @@
 
     <Style x:Key="Primary" TargetType="Button">
       <Setter Property="Background" Value="{DynamicResource Accent}"/>
-      <Setter Property="Foreground" Value="White"/>
+      <Setter Property="Foreground" Value="{DynamicResource OnAccent}"/>
       <Setter Property="FontWeight" Value="SemiBold"/>
       <Setter Property="FontSize" Value="15"/>
       <Setter Property="Height" Value="46"/>
@@ -71,15 +60,17 @@
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="Button">
-            <Border x:Name="B" CornerRadius="6" Background="{TemplateBinding Background}">
+            <Border x:Name="B" CornerRadius="7" Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding Background}" BorderThickness="1">
               <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Border>
             <ControlTemplate.Triggers>
               <Trigger Property="IsMouseOver" Value="True">
-                <Setter TargetName="B" Property="Background" Value="{DynamicResource AccentHover}"/>
+                <Setter TargetName="B" Property="BorderBrush" Value="{DynamicResource Ink}"/>
               </Trigger>
               <Trigger Property="IsEnabled" Value="False">
-                <Setter TargetName="B" Property="Background" Value="#DDE3DF"/>
+                <Setter TargetName="B" Property="Background" Value="{DynamicResource Well}"/>
+                <Setter TargetName="B" Property="BorderBrush" Value="{DynamicResource Line}"/>
                 <Setter Property="Foreground" Value="{DynamicResource Muted}"/>
               </Trigger>
             </ControlTemplate.Triggers>
@@ -116,13 +107,13 @@
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="RadioButton">
-            <Border x:Name="B" CornerRadius="6" Background="{DynamicResource Surface}"
+            <Border x:Name="B" CornerRadius="7" Background="{DynamicResource Surface}"
                     BorderBrush="{DynamicResource Line}" BorderThickness="1" Padding="13,9">
               <ContentPresenter VerticalAlignment="Center"/>
             </Border>
             <ControlTemplate.Triggers>
               <Trigger Property="IsMouseOver" Value="True">
-                <Setter TargetName="B" Property="Background" Value="{DynamicResource Hover}"/>
+                <Setter TargetName="B" Property="BorderBrush" Value="{DynamicResource Muted}"/>
               </Trigger>
               <Trigger Property="IsChecked" Value="True">
                 <Setter TargetName="B" Property="Background" Value="{DynamicResource AccentSoft}"/>
@@ -149,13 +140,14 @@
         <ColumnDefinition/>
         <ColumnDefinition Width="Auto"/>
       </Grid.ColumnDefinitions>
-      <Border x:Name="UrlBorder" CornerRadius="6" Background="{DynamicResource Surface}"
+      <Border x:Name="UrlBorder" CornerRadius="7" Background="{DynamicResource Surface}"
               BorderBrush="{DynamicResource Line}" BorderThickness="1" Height="40">
         <Grid>
           <TextBlock x:Name="UrlHint" Text="Paste a link here" Foreground="{DynamicResource Muted}"
                      Margin="13,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
           <TextBox x:Name="Url" BorderThickness="0" Background="Transparent" Padding="10,0"
-                   Foreground="{DynamicResource Ink}" VerticalContentAlignment="Center" MaxLength="2000"
+                   Foreground="{DynamicResource Ink}" CaretBrush="{DynamicResource Ink}"
+                   SelectionBrush="{DynamicResource Accent}" VerticalContentAlignment="Center" MaxLength="2000"
                    FocusVisualStyle="{x:Null}" AutomationProperties.Name="YouTube link"/>
         </Grid>
       </Border>
@@ -167,10 +159,10 @@
         <ColumnDefinition Width="160"/>
         <ColumnDefinition/>
       </Grid.ColumnDefinitions>
-      <Border CornerRadius="6" Background="#DDE3DF">
+      <Border CornerRadius="7" Background="{DynamicResource Well}">
         <Grid>
-          <Path Data="M0,0 L0,22 L18,11 Z" Fill="#9AA6A0" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-          <Border CornerRadius="6">
+          <Path Data="M0,0 L0,22 L18,11 Z" Fill="{DynamicResource Muted}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          <Border CornerRadius="7">
             <Border.Background>
               <ImageBrush x:Name="Thumb" Stretch="UniformToFill"/>
             </Border.Background>
@@ -230,13 +222,13 @@
             <TextBlock x:Name="Stage" TextTrimming="CharacterEllipsis"/>
           </DockPanel>
           <ProgressBar x:Name="Bar" Height="6" Margin="0,8,0,0" Maximum="100" BorderThickness="0"
-                       Background="#DDE3DF" Foreground="{DynamicResource Accent}" AutomationProperties.Name="Download progress"/>
+                       Background="{DynamicResource Well}" Foreground="{DynamicResource Accent}" AutomationProperties.Name="Download progress"/>
         </StackPanel>
         <Button x:Name="Cancel" Grid.Column="1" Style="{StaticResource Plain}" Content="Cancel" Margin="16,0,0,0"/>
       </Grid>
     </StackPanel>
 
-    <Border x:Name="MessagePanel" Visibility="Collapsed" CornerRadius="6" Background="{DynamicResource Surface}"
+    <Border x:Name="MessagePanel" Visibility="Collapsed" CornerRadius="7" Background="{DynamicResource Surface}"
             BorderBrush="{DynamicResource Line}" BorderThickness="1" Padding="14,11" Margin="0,14,0,0">
       <StackPanel>
         <TextBlock x:Name="Message" TextWrapping="Wrap" AutomationProperties.LiveSetting="Assertive"/>

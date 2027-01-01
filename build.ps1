@@ -5,7 +5,7 @@ $root = $PSScriptRoot
 $src = Join-Path $root 'src'
 $fx = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319"
 
-# Icon: green rounded square with a white down arrow, drawn at each size Windows asks for.
+# Icon: teal rounded square with a white down arrow, drawn at each size Windows asks for.
 Add-Type -AssemblyName System.Drawing
 $pngs = foreach ($s in 16, 24, 32, 48, 64, 256) {
     $b = New-Object Drawing.Bitmap $s, $s
@@ -17,7 +17,7 @@ $pngs = foreach ($s in 16, 24, 32, 48, 64, 256) {
     $p.AddArc(0, 0, $r, $r, 180, 90); $p.AddArc($e, 0, $r, $r, 270, 90)
     $p.AddArc($e, $e, $r, $r, 0, 90); $p.AddArc(0, $e, $r, $r, 90, 90)
     $p.CloseFigure()
-    $g.FillPath((New-Object Drawing.SolidBrush ([Drawing.Color]::FromArgb(23, 105, 76))), $p)
+    $g.FillPath((New-Object Drawing.SolidBrush ([Drawing.Color]::FromArgb(20, 96, 107))), $p)
     $pts = foreach ($q in @(0.41, 0.18), @(0.59, 0.18), @(0.59, 0.42), @(0.76, 0.42), @(0.5, 0.68), @(0.24, 0.42), @(0.41, 0.42)) {
         New-Object Drawing.PointF ([single]($q[0] * $s)), ([single]($q[1] * $s))
     }
@@ -46,7 +46,7 @@ foreach ($i in $pngs) { $w.Write([byte[]]$i.Data) }
     "/resource:$src\MainWindow.xaml,MainWindow.xaml" "/resource:$src\app.ico,app.ico" `
     "/lib:$fx,$fx\WPF" /r:PresentationFramework.dll /r:PresentationCore.dll /r:WindowsBase.dll `
     /r:System.Xaml.dll /r:System.Web.Extensions.dll /r:UIAutomationTypes.dll `
-    "$src\App.cs" "$src\Engine.cs"
+    "$src\App.cs" "$src\Engine.cs" "$src\Theme.cs"
 if ($LASTEXITCODE -ne 0) { throw 'Compile failed' }
 Write-Output "Built $root\YTdwn.exe"
 

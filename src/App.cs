@@ -21,7 +21,7 @@ using System.Windows.Threading;
 
 [assembly: AssemblyTitle("YTdwn")]
 [assembly: AssemblyProduct("YTdwn")]
-[assembly: AssemblyVersion("1.0.1.0")]
+[assembly: AssemblyVersion("1.1.0.0")]
 [assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.8", FrameworkDisplayName = ".NET Framework 4.8")]
 
 namespace YTdwn
@@ -124,6 +124,8 @@ namespace YTdwn
                 Window = (Window)XamlReader.Load(s);
             using (Stream s = self.GetManifestResourceStream("app.ico"))
                 Window.Icon = BitmapFrame.Create(s, BitmapCreateOptions.None, BitmapCacheOption.OnLoad);
+
+            Theme.Follow(Window);
 
             url = Find<TextBox>("Url"); urlHint = Find<TextBlock>("UrlHint"); urlBorder = Find<Border>("UrlBorder");
             videoTitle = Find<TextBlock>("VideoTitle"); videoMeta = Find<TextBlock>("VideoMeta");
@@ -235,8 +237,8 @@ namespace YTdwn
                 VideoInfo found = await Engine.Lookup(id, mine.Token);
                 if (mine != lookup) return;
                 video = found;
-                videoTitle.Text = found.Title;
-                videoMeta.Text = found.Channel + (found.Seconds > 0 ? "  ·  " + Engine.FormatTime(found.Seconds) : "");
+                videoTitle.Text = Engine.KeepWords(found.Title);
+                videoMeta.Text = Engine.KeepWords(found.Channel) + (found.Seconds > 0 ? "  ·  " + Engine.FormatTime(found.Seconds) : "");
             }
             catch (OperationCanceledException) { return; }
             catch (Exception e)
@@ -438,7 +440,7 @@ namespace YTdwn
 
         void ShowMessage(string text, bool error)
         {
-            message.Text = text;
+            message.Text = Engine.KeepWords(text);
             message.SetResourceReference(TextBlock.ForegroundProperty, error ? "Danger" : "Ink");
             doneActions.Visibility = Visibility.Collapsed;
             messagePanel.Visibility = Visibility.Visible;

@@ -6,6 +6,8 @@ Paste a link, pick a format and a quality, and click **Download**.
 
 - **MP4:** shows the qualities the video actually has, up to 4K, with file sizes
 - **MP3:** 128, 192, 256 or 320 kbps, with cover art
+- **Light and dark:** follows your Windows app mode
+- **Korean:** titles, file names and MP3 tags keep Korean text intact
 
 ## Install
 
@@ -38,6 +40,7 @@ powershell -ExecutionPolicy Bypass -File build.ps1 -Installer
 | --- | --- |
 | `src/MainWindow.xaml` | Window layout and styles |
 | `src/App.cs` | Window behaviour and saved settings |
+| `src/Theme.cs` | Light and dark colors |
 | `src/Engine.cs` | Links, video lookup and downloads |
 | `installer.iss` | Installer definition |
 

@@ -236,8 +236,8 @@ namespace YTdwn
             var info = new VideoInfo
             {
                 Id = id,
-                Title = Str(root, "title"),
-                Channel = Str(root, "channel"),
+                Title = Compose(Str(root, "title")),
+                Channel = Compose(Str(root, "channel")),
                 Seconds = Num(root, "duration")
             };
 
@@ -332,6 +332,9 @@ namespace YTdwn
                         "-S", "lang,res:" + quality.ShortSide + ",hdr:SDR,vcodec:h264,fps,proto,channels:2,acodec:aac",
                         "--merge-output-format", "mp4", "--remux-video", "mp4" });
                 args.AddRange(new[] {
+                    // U joins Korean letters that were stored in separate parts.
+                    "--parse-metadata", "%(title)U:%(meta_title)s",
+                    "--parse-metadata", "%(artist,creator,uploader)U:%(meta_artist)s",
                     "--embed-metadata", "--newline", "--progress",
                     "--progress-template", "download:@@D|%(info.vcodec)s|%(progress.downloaded_bytes)s|%(progress.total_bytes)s|%(progress.total_bytes_estimate)s|%(progress.speed)s|%(progress.eta)s",
                     "--progress-template", "postprocess:@@P",
@@ -359,6 +362,7 @@ namespace YTdwn
                 string ext = mp3 ? ".mp3" : ".mp4";
                 string made = Path.Combine(work, "media" + ext);
                 if (!File.Exists(made)) throw new UserError("The download finished but no " + ext.Substring(1).ToUpper() + " file was created. Try another quality.");
+                if (mp3) RemoveOldTag(made);
                 report(new ProgressInfo { Stage = "Saving", Percent = -1 });
                 string suffix = mp3 ? kbps + " kbps" : quality.Lines + "p";
                 return await Task.Run(() => MoveToFolder(made, folder, CleanName(video.Title), suffix, ext));
@@ -411,10 +415,38 @@ namespace YTdwn
             }
         }
 
+        /// <summary>
+        /// Drops the ID3v1 tag from the end of an MP3. It has no way to say which alphabet it uses, so
+        /// programs that read it garble Korean. The main ID3v2 tag holds the same details correctly.
+        /// </summary>
+        static void RemoveOldTag(string file)
+        {
+            using (var f = new FileStream(file, FileMode.Open, FileAccess.ReadWrite))
+            {
+                if (f.Length < 128) return;
+                var mark = new byte[3];
+                f.Seek(-128, SeekOrigin.End);
+                if (f.Read(mark, 0, 3) == 3 && mark[0] == 'T' && mark[1] == 'A' && mark[2] == 'G') f.SetLength(f.Length - 128);
+            }
+        }
+
+        /// <summary>Joins Korean letters stored in separate parts, as Macs do, into whole syllables.</summary>
+        static string Compose(string s)
+        {
+            try { return s.Normalize(NormalizationForm.FormC); }
+            catch (ArgumentException) { return s; } // broken Unicode in the title
+        }
+
+        /// <summary>For text on screen: lets a line wrap between Korean words but not inside one.</summary>
+        public static string KeepWords(string s)
+        {
+            return Regex.Replace(s, "(?<=[\uAC00-\uD7A3])(?=[\uAC00-\uD7A3])", "\u2060");
+        }
+
         public static string CleanName(string title)
         {
             var sb = new StringBuilder();
-            foreach (char c in title)
+            foreach (char c in Compose(title))
                 sb.Append(c < 32 || "<>:\"/\\|?*".IndexOf(c) >= 0 ? ' ' : c);
             string s = Regex.Replace(sb.ToString(), @"\s+", " ").Trim(' ', '.');
             if (s.Length > 120)
