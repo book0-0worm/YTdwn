@@ -2,7 +2,7 @@
 [Setup]
 AppId={{1AD342DC-9729-418C-A4DE-7F3FD2A0B38E}
 AppName=YTdwn
-AppVersion=1.0.0
+AppVersion=1.0.1
 AppVerName=YTdwn
 DefaultDirName={localappdata}\Programs\YTdwn
 DisableProgramGroupPage=yes

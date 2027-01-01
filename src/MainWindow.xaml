@@ -252,6 +252,8 @@
       <TextBlock x:Name="Footer" FontSize="13" Foreground="{DynamicResource Muted}" VerticalAlignment="Center"
                  TextTrimming="CharacterEllipsis" Text="If downloads stop working, update the downloader."/>
     </DockPanel>
+    <TextBlock Text="Made by book0-0worm" FontSize="12" Foreground="{DynamicResource Muted}"
+               HorizontalAlignment="Center" Margin="0,8,0,0"/>
   </StackPanel>
   </ScrollViewer>
 </Window>
